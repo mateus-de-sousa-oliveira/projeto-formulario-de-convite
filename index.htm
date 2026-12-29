@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulário de convite</title>
+
+    <link rel="stylesheet" href="global.css">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400..800&family=Leckerli+One&family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
+
+
+</head>
+<body>
+
+    <!-- Área lateral fixa da página -->
+    <aside>
+        <img src="assets/Logo.svg" alt="logo">
+        <h1>festivite </h1>
+        <p>Crie um convite digital para o seu evento</p>
+    </aside>
+
+    <!-- Conteúdo principal que contém todos os formulários -->
+    <main>
+        <h1>Crie seu convite</h1>
+        
+        <h2><img src="assets/icons/agenda.svg" alt="agenda">Sobre o evento</h2>
+       
+        <!-- Dados gerais do evento -->
+        <form action="#" method="post" id="event-form" class="event-form">
+            <label for="event-title">Título</label>
+            <input type="text" id="event-title" name="title" placeholder="Nome do evento" required>
+            <span class="required-message">Campo obrigatório</span>
+
+            <label for="event-start">Início</label>
+            <input type="datetime-local" id="event-start" name="start" required>
+            <span class="required-message">Campo obrigatório</span>
+
+            <label for="event-end">Fim</label>
+            <input type="datetime-local" id="event-end" name="end" required>
+            <span class="required-message">Campo obrigatório</span>
+
+            <fieldset>
+                <legend>Tipo</legend>
+
+                <div class="event-type">
+                    <input type="radio" id="event-in-person" name="type" value="presencial" checked>
+                    <label for="event-in-person">
+                        <img src="assets/icons/predio.svg" alt="">
+                        Presencial
+                    </label>
+
+                    <input type="radio" id="event-online" name="type" value="online">
+                    <label for="event-online">
+                        <img src="assets/icons/camera.svg" alt="">
+                        Online
+                    </label>
+                </div>
+            </fieldset>
+
+            <label for="event-location">Local</label>
+            <input type="text" id="event-location" name="location" placeholder="Link ou endereço" required>
+            <span class="required-message">Campo obrigatório</span>
+
+            <label for="event-description">Descrição</label>
+            <textarea id="event-description" name="description" placeholder="Descreva sobre os detalhes do evento"></textarea>
+        </form>
+          
+        <!-- Opções visuais e tema do convite -->
+        <h2><img src="assets/icons/pincel.svg" alt="Pincel">Personalização</h2>
+
+        <form action="#" method="post" id="personalization-form" class="personalization-form">
+
+            <fieldset class="form-section color-picker">
+                <legend>Cor principal</legend>
+
+                <div class="color-options">
+                    <input type="radio" id="color-brand-light" name="main-color" value="brand-light">
+                    <label for="color-brand-light">azul claro</label>
+
+                    <input type="radio" id="color-brand-mid" name="main-color" value="brand-mid">
+                    <label for="color-brand-mid">azul</label>
+
+                    <input type="radio" id="color-purple" name="main-color" value="purple">
+                    <label for="color-purple">roxo</label>
+
+                    <input type="radio" id="color-fuschia" name="main-color" value="fuschia">
+                    <label for="color-fuschia">rosa</label>
+
+                    <input type="radio" id="color-pink" name="main-color" value="pink">
+                    <label for="color-pink">rosa claro</label>
+
+                    <input type="radio" id="color-danger" name="main-color" value="danger">
+                    <label for="color-danger">vermelho</label>
+
+                    <input type="radio" id="color-orange" name="main-color" value="orange">
+                    <label for="color-orange">laranja</label>
+
+                    <input type="radio" id="color-yellow" name="main-color" value="yellow">
+                    <label for="color-yellow">amarelo</label>
+
+                    <input type="radio" id="color-lime" name="main-color" value="lime">
+                    <label for="color-lime">verde limão</label>
+
+                    <input type="radio" id="color-green" name="main-color" value="green">
+                    <label for="color-green">verde</label>
+
+                    <input type="radio" id="color-cyan" name="main-color" value="cyan">
+                    <label for="color-cyan">ciano</label>
+                </div>
+            </fieldset>
+
+            <fieldset class="form-section theme-picker">
+                <legend>Tema do evento</legend>
+
+                <div class="theme-options">
+                    <input type="radio" id="theme-birthday" name="event-theme" value="birthday">
+                    <label for="theme-birthday">
+                        <img src="assets/img temas/aniversario.webp" alt="">
+                        Aniversário
+                    </label>
+
+                    <input type="radio" id="theme-kids" name="event-theme" value="kids">
+                    <label for="theme-kids">
+                        <img src="assets/img temas/infantil.jpg" alt="">
+                        Infantil
+                    </label>
+
+                    <input type="radio" id="theme-graduation" name="event-theme" value="graduation">
+                    <label for="theme-graduation">
+                        <img src="assets/img temas/formatura.jpg" alt="">
+                        Formatura
+                    </label>
+
+                    <input type="radio" id="theme-wedding" name="event-theme" value="wedding">
+                    <label for="theme-wedding">
+                        <img src="assets/img temas/casamento.jpg" alt="">
+                        Casamento
+                    </label>
+
+                    <input type="radio" id="theme-baby-shower" name="event-theme" value="baby-shower">
+                    <label for="theme-baby-shower">
+                        <img src="assets/img temas/cha de bebe.webp" alt="">
+                        Chá de bebê
+                    </label>
+
+                    <input type="radio" id="theme-panela-shower" name="event-theme" value="panela-shower">
+                    <label for="theme-panela-shower">
+                        <img src="assets/img temas/cha de panela.jpg" alt="">
+                        Chá de panela
+                    </label>
+
+                    <input type="radio" id="theme-carnival" name="event-theme" value="carnival">
+                    <label for="theme-carnival">
+                        <img src="assets/img temas/carnaval.webp" alt="">
+                        Carnaval
+                    </label>
+
+                    <input type="radio" id="theme-easter" name="event-theme" value="easter">
+                    <label for="theme-easter">
+                        <img src="assets/img temas/pascoa.jpg" alt="">
+                        Páscoa
+                    </label>
+
+                    <input type="radio" id="theme-sao-joao" name="event-theme" value="sao-joao">
+                    <label for="theme-sao-joao">
+                        <img src="assets/img temas/sao joao.jpg" alt="">
+                        São João
+                    </label>
+
+                    <input type="radio" id="theme-halloween" name="event-theme" value="halloween">
+                    <label for="theme-halloween">
+                        <img src="assets/img temas/Halloween.webp" alt="">
+                        Halloween
+                    </label>
+
+                    <input type="radio" id="theme-christmas" name="event-theme" value="christmas">
+                    <label for="theme-christmas">
+                        <img src="assets/img temas/natal.png" alt="">
+                        Natal
+                    </label>
+
+                    <input type="radio" id="theme-other" name="event-theme" value="other">
+                    <label for="theme-other">
+                        <img src="assets/img temas/outros.webp" alt="">
+                        Outro
+                    </label>
+                </div>
+            </fieldset>
+
+            <fieldset class="form-section style-picker">
+                <legend>Estilo</legend>
+
+                <div class="event-style">
+                    <input type="checkbox" id="event-style-toggle" name="style" value="light">
+                    <label for="event-style-toggle" aria-label="Alternar entre estilo escuro e claro"></label>
+                    <span class="event-style-dark">Escuro</span>
+                    <span class="event-style-light">Claro</span>
+                </div>
+            </fieldset>
+
+            <fieldset class="form-section cover-photo-picker">
+                <legend>Foto de capa</legend>
+
+                <div class="cover-photo">
+                    <label for="cover-photo-file" class="cover-photo-button">
+                        <img src="assets/icons/upload.svg" alt="Upload">
+                        Selecionar
+                    </label>
+                    <input type="file" id="cover-photo-file" name="cover-photo">
+                    <span class="cover-photo-name">Nenhum arquivo selecionado</span>
+                </div>
+            </fieldset>
+        </form>
+
+        <!-- Dados de contato associados ao formulário principal -->
+        <h2><img src="assets/icons/dados.svg" alt="Dados">Dados para contato</h2>
+
+        <form action="#" method="post" id="contact-form" class="contact-form">
+            <label for="contact-name">Nome</label>
+            <input type="text" id="contact-name" name="name" placeholder="Nome completo" form="event-form" required>
+            <span class="required-message">Campo obrigatório</span>
+
+            <div>
+                <label for="contact-email">E-mail</label>
+                <input type="email" id="contact-email" name="email" placeholder="exemplo@email.com" form="event-form" required>
+                <span class="required-message">Campo obrigatório</span>
+            </div>
+
+            <div>
+                <label for="contact-phone">Telefone</label>
+                <input type="tel" id="contact-phone" name="phone" placeholder="(99) 9 9999-9999" form="event-form" required>
+                <span class="required-message">Campo obrigatório</span>
+            </div>
+        </form>
+
+        <!-- Consentimentos e ação final de envio -->
+        <form action="#" method="post" id="consent-form" class="consent-form">
+            <label>
+                <input type="checkbox" name="terms" form="event-form" required>
+                Li e concordo com os <a href="#">Termos e Condições</a> e com a <a href="#">Política de Privacidade</a>
+            </label>
+
+            <label>
+                <input type="checkbox" name="email-updates" form="event-form" required>
+                Aceito receber atualizações e promoções por e-mail
+            </label>
+
+            <label>
+                <input type="checkbox" name="sms-updates" form="event-form" required>
+                Aceito receber atualizações e promoções por SMS
+            </label>
+
+            <button type="submit" form="event-form">
+                <img src="assets/icons/convite.svg" alt="">
+                Gerar convite
+            </button>
+        </form>
+        
+    </main>
+    
+</body>
+</html>
