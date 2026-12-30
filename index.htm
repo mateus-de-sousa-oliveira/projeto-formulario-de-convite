@@ -11,22 +11,27 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400..800&family=Leckerli+One&family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
 
-
 </head>
 <body>
 
     <!-- Área lateral fixa da página -->
-    <aside>
-        <img src="assets/Logo.svg" alt="logo">
-        <h1>festivite </h1>
-        <p>Crie um convite digital para o seu evento</p>
+    <aside >   
+        <div class="aside-background">
+            <img src="assets/Background.png" alt="Bolo">
+        </div>
+
+        <div class="aside-content">
+            <img src="assets/Logo.svg" alt="Logo">
+            <h1>Festivite </h1>
+            <p>Crie um convite digital para o seu evento</p>
+        </div>
     </aside>
 
     <!-- Conteúdo principal que contém todos os formulários -->
     <main>
         <h1>Crie seu convite</h1>
         
-        <h2><img src="assets/icons/agenda.svg" alt="agenda">Sobre o evento</h2>
+        <h2><img src="assets/icons/agenda.svg" alt="Agenda">Sobre o evento</h2>
        
         <!-- Dados gerais do evento -->
         <form action="#" method="post" id="event-form" class="event-form">
@@ -48,13 +53,13 @@
                 <div class="event-type">
                     <input type="radio" id="event-in-person" name="type" value="presencial" checked>
                     <label for="event-in-person">
-                        <img src="assets/icons/predio.svg" alt="">
+                        <img src="assets/icons/predio.svg" alt="Prédio">
                         Presencial
                     </label>
 
                     <input type="radio" id="event-online" name="type" value="online">
                     <label for="event-online">
-                        <img src="assets/icons/camera.svg" alt="">
+                        <img src="assets/icons/camera.svg" alt="Câmera">
                         Online
                     </label>
                 </div>
@@ -118,73 +123,73 @@
                 <div class="theme-options">
                     <input type="radio" id="theme-birthday" name="event-theme" value="birthday">
                     <label for="theme-birthday">
-                        <img src="assets/img temas/aniversario.webp" alt="">
+                        <img src="assets/img temas/aniversario.webp" alt="Aniversário">
                         Aniversário
                     </label>
 
                     <input type="radio" id="theme-kids" name="event-theme" value="kids">
                     <label for="theme-kids">
-                        <img src="assets/img temas/infantil.jpg" alt="">
+                        <img src="assets/img temas/infantil.jpg" alt="Infantil">
                         Infantil
                     </label>
 
                     <input type="radio" id="theme-graduation" name="event-theme" value="graduation">
                     <label for="theme-graduation">
-                        <img src="assets/img temas/formatura.jpg" alt="">
+                        <img src="assets/img temas/formatura.jpg" alt="Formatura">
                         Formatura
                     </label>
 
                     <input type="radio" id="theme-wedding" name="event-theme" value="wedding">
                     <label for="theme-wedding">
-                        <img src="assets/img temas/casamento.jpg" alt="">
+                        <img src="assets/img temas/casamento.jpg" alt="Casamento">
                         Casamento
                     </label>
 
                     <input type="radio" id="theme-baby-shower" name="event-theme" value="baby-shower">
                     <label for="theme-baby-shower">
-                        <img src="assets/img temas/cha de bebe.webp" alt="">
+                        <img src="assets/img temas/cha de bebe.webp" alt="Chá de bebê">
                         Chá de bebê
                     </label>
 
                     <input type="radio" id="theme-panela-shower" name="event-theme" value="panela-shower">
                     <label for="theme-panela-shower">
-                        <img src="assets/img temas/cha de panela.jpg" alt="">
+                        <img src="assets/img temas/cha de panela.jpg" alt="Chá de panela">
                         Chá de panela
                     </label>
 
                     <input type="radio" id="theme-carnival" name="event-theme" value="carnival">
                     <label for="theme-carnival">
-                        <img src="assets/img temas/carnaval.webp" alt="">
+                        <img src="assets/img temas/carnaval.webp" alt="Carnaval">
                         Carnaval
                     </label>
 
                     <input type="radio" id="theme-easter" name="event-theme" value="easter">
                     <label for="theme-easter">
-                        <img src="assets/img temas/pascoa.jpg" alt="">
+                        <img src="assets/img temas/pascoa.jpg" alt="Páscoa">
                         Páscoa
                     </label>
 
                     <input type="radio" id="theme-sao-joao" name="event-theme" value="sao-joao">
                     <label for="theme-sao-joao">
-                        <img src="assets/img temas/sao joao.jpg" alt="">
+                        <img src="assets/img temas/sao joao.jpg" alt="São João">
                         São João
                     </label>
 
                     <input type="radio" id="theme-halloween" name="event-theme" value="halloween">
                     <label for="theme-halloween">
-                        <img src="assets/img temas/Halloween.webp" alt="">
+                        <img src="assets/img temas/Halloween.webp" alt="Helloween">
                         Halloween
                     </label>
 
                     <input type="radio" id="theme-christmas" name="event-theme" value="christmas">
                     <label for="theme-christmas">
-                        <img src="assets/img temas/natal.png" alt="">
+                        <img src="assets/img temas/natal.png" alt="Natal">
                         Natal
                     </label>
 
                     <input type="radio" id="theme-other" name="event-theme" value="other">
                     <label for="theme-other">
-                        <img src="assets/img temas/outros.webp" alt="">
+                        <img src="assets/img temas/outros.webp" alt="Outros">
                         Outro
                     </label>
                 </div>
@@ -254,7 +259,7 @@
             </label>
 
             <button type="submit" form="event-form">
-                <img src="assets/icons/convite.svg" alt="">
+                <img src="assets/icons/convite.svg" alt="Convite">
                 Gerar convite
             </button>
         </form>

@@ -50,41 +50,7 @@
     --font-logo: "Leckerli One", cursive;
     --font-heading: "Baloo 2", sans-serif;
     --font-body: "Open Sans", sans-serif;
-
-    /* Tamanhos */
-    --text-xs: 12px;
-    --text-sm: 14px;
-    --text-md: 16px;
-    --heading-sm: 18px;
-    --heading-md: 28px;
-    --logo-size: 40px;
-
-    /* Pesos */
-    --font-regular: 400;
-    --font-semibold: 600;
-    --font-bold: 700;
-
-    /* Altura de linha */
-    --line-height-tight: 1.2;
-    --line-height-normal: 1.5;
 }
 
-body {
-    min-height: 100vh;
-    display: grid;
-    grid-template-columns: 400px minmax(0, 1fr);
-    overflow: hidden;
-}
 
-aside {
-    position: sticky;
-    top: 0;
-    height: 100vh;
-    overflow: hidden;
-}
 
-main {
-    min-width: 0;
-    height: 100vh;
-    overflow-y: auto;
-}
