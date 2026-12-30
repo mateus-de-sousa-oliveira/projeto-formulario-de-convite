@@ -1,10 +1,40 @@
+/* Frame Projeto: 1280 × 768 no Figma */
+body {
+    min-height: 100vh;
+    grid-template-columns: 440px minmax(0, 1fr);
+    overflow: hidden;
+    background: var(--shape-background);
+}
 
-/* Imagem do aside */
+aside {
+    position: relative;
+    width: 440px;
+    height: 100vh;
+    padding: 20px;
+    overflow: hidden;
+    background: var(--shape-background);
+}
+
+main {
+    display: flex;
+    min-width: 0;
+    height: calc(100vh - 40px);
+    flex-direction: column;
+    align-items: center;
+    margin: 20px 20px 20px 0;
+    padding: 80px clamp(24px, calc(50vw - 510px), 130px);
+    overflow-y: auto;
+    border-radius: 12px;
+    background: var(--shape-body);
+}
+
+/* Painel de marca */
 .aside-background {
     position: absolute;
-    inset: 20px 20px;
+    inset: 20px;
     overflow: hidden;
-    border-radius: 16px;
+    border-radius: 12px;
+    background: var(--shape-body);
 }
 
 .aside-background img {
@@ -14,446 +44,697 @@
     object-fit: cover;
 }
 
-/* Conteúdo do aside */
+.aside-background::after {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        180deg,
+        rgb(33 37 38 / 80%) 0%,
+        rgb(33 37 38 / 65%) 20%,
+        rgb(33 37 38 / 30%) 40.5%,
+        rgb(33 37 38 / 10%) 100%
+    );
+    content: "";
+    pointer-events: none;
+}
+
 .aside-content {
-    position: relative;
+    position: absolute;
     z-index: 1;
-    padding: 40px 42px;
+    top: 52px;
+    right: 52px;
+    left: 52px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
 }
 
 .aside-content > img {
+    display: block;
     width: 45.85px;
     height: 48px;
-    margin-bottom: 16px;
-    display: block;
 }
 
-.aside-content h1 {
+.aside-copy {
+    display: flex;
+    width: 100%;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.aside-content .brand-name {
+    width: 100%;
+    margin: 0;
+    color: var(--pink);
     font-family: var(--font-logo);
     font-size: 40px;
     font-weight: 400;
-    line-height: normal;
-    margin-bottom: 4px;
-    color: var(--pink);
+    line-height: 54px;
+    text-transform: capitalize;
 }
 
-.aside-content p {
+.aside-copy > p:last-child {
+    width: 100%;
+    color: var(--text-heading);
     font-family: var(--font-body);
     font-size: 16px;
     font-weight: 300;
-    line-height: normal;
-    color: var(--text-heading);
+    line-height: 22px;
 }
 
-/* Organiza o conteúdo principal em uma coluna com espaçamento definido. */
-main {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
-    height: 100vh;
-    padding: 80px 36px;
-    background-color: var(--shape-background);
-    overflow-y: auto;
-}
-
-/* Painel interno da área principal, afastado 20px das bordas. */
-main::before {
-    content: "";
-    position: absolute;
-    inset: 20px;
-    z-index: 0;
-    border-radius: 12px;
-    background-color: var(--shape-body);
-}
-
-/* Mantém os elementos da main à frente do painel de fundo. */
-main > * {
-    position: relative;
-    z-index: 1;
-}
-
-/* Espaço entre o título principal e a primeira seção. */
-main > h1 {
-    margin-bottom: 40px;
-    text-align: center;
-}
-
-/* Alinha o ícone e o título de cada seção. */
-main > h2 {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    column-gap: 12px;
-    margin-bottom: 24px;
-    text-align: center;
-}
-
-/* Alinha o primeiro título de seção com a largura do formulário de evento. */
-.event-section > h2 {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    padding: 0;
-    gap: 12px;
-    width: 158px;
-    height: 24px;
-    margin: 0;
-    color: #F9F9F9;
-    font-family: 'Baloo 2', sans-serif;
-    font-style: normal;
-    font-weight: 700;
-    font-size: 18px;
-    line-height: 20px;
+/* Coluna central e título da página */
+main > h1,
+.event-section,
+.personalization-section,
+.contact-section,
+.footer-section {
+    width: 560px;
+    max-width: 100%;
     flex: none;
 }
 
-.event-section > h2 img {
+main > h1 {
+    margin-bottom: 40px;
+    color: var(--text-heading);
+    font-family: var(--font-heading);
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 45px;
+}
+
+.event-section,
+.personalization-section,
+.contact-section {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.personalization-section,
+.contact-section,
+.footer-section {
+    margin-top: 48px;
+}
+
+.event-section > h2,
+.personalization-section > h2,
+.contact-section > h2 {
+    display: flex;
+    height: 24px;
+    flex: none;
+    align-items: center;
+    gap: 12px;
+    color: var(--text-heading);
+    font-family: var(--font-heading);
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 20px;
+}
+
+.event-section > h2 img,
+.personalization-section > h2 img,
+.contact-section > h2 img {
     width: 24px;
     height: 24px;
     flex: none;
 }
 
-/* Agrupa o cabeçalho e o formulário da seção sobre o evento. */
-.event-section {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    padding: 0;
-    gap: 24px;
-    width: min(560px, 100%);
-    height: 500px;
-    align-self: center;
-}
-
-/* Mantém distância entre o fim de um formulário e o título da próxima seção. */
-main > .event-section + h2 {
-    margin-top: 48px;
-}
-
-/* Organiza os campos do evento em duas colunas explícitas. */
+/* Campos sobre o evento: duas colunas de 272px e intervalos de 16px */
 .event-form {
     display: grid;
-    grid-template-columns: repeat(2, 272px);
-    justify-content: start;
-    align-items: flex-start;
-    align-content: flex-start;
-    padding: 0;
-    row-gap: 16px;
-    column-gap: 16px;
-    width: 560px;
-    height: 452px;
+    grid-template-columns: repeat(2, minmax(0, 272px));
+    gap: 16px;
+    align-content: start;
+    width: 100%;
 }
 
-/* Empilha o rótulo, controle e mensagem de cada campo. */
-.event-field {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    padding: 0;
-    gap: 12px;
-    min-width: 0;
-}
-
-/* Campos que ocupam toda a largura da seção. */
-.event-field-full {
+.event-field-title,
+.event-field-description {
     grid-column: 1 / -1;
-    width: 560px;
 }
 
+.event-field-title,
 .event-field-start,
 .event-field-end,
+.event-field,
+.event-field-location,
+.event-field-description,
+.contact-field {
+    position: relative;
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.event-field-title,
+.event-field-start,
+.event-field-end,
+.event-field,
 .event-field-location {
-    width: 272px;
     height: 79px;
 }
 
-.event-field-start { order: 1; }
-.event-field-end { order: 2; }
-.event-field-location {
-    order: 4;
-    grid-column: 2;
-    grid-row: 3;
-    align-self: start;
-}
-
-.event-field-description {
-    height: 167px;
-    order: 5;
-}
-
-/* Aparência compartilhada pelos rótulos dos campos de texto. */
-.event-field > label {
-    height: 19px;
-    color: #C8CDD0;
-    font-family: 'Open Sans', sans-serif;
-    font-style: normal;
-    font-weight: 400;
+.event-field > label,
+.event-field-title > label,
+.event-field-start > label,
+.event-field-end > label,
+.event-field-location > label,
+.event-field-description > label,
+.form-section > legend,
+.contact-field > label {
+    color: var(--text-body);
+    font-family: var(--font-body);
     font-size: 14px;
+    font-weight: 400;
     line-height: 19px;
 }
 
-.event-field-title > label { width: 37px; }
-.event-field-start > label { width: 35px; }
-.event-field-end > label { width: 24px; }
-.event-field-location > label { width: 34px; }
-.event-field-description > label { width: 64px; }
-
-/* Aparência compartilhada pelas caixas de texto do evento. */
 #event-title,
 #event-start,
 #event-end,
-#event-location {
-    box-sizing: border-box;
-    height: 48px;
-    padding: 0 16px;
-    background: #1C1F21;
-    border: 1px solid #363B40;
+#event-location,
+#contact-name,
+#contact-email,
+#contact-phone,
+#event-description {
+    width: 100%;
+    border: 1px solid var(--input-stroke);
     border-radius: 8px;
-    color: #C8CDD0;
-    font-family: 'Open Sans', sans-serif;
-    font-style: normal;
-    font-weight: 400;
+    outline: none;
+    background: var(--input-base);
+    color: var(--text-body);
+    font-family: var(--font-body);
     font-size: 16px;
-    line-height: 22px;
+    font-weight: 400;
 }
 
-#event-title {
-    width: 560px;
-    flex: none;
-}
-
+#event-title,
 #event-start,
 #event-end,
-#event-location {
-    width: 272px;
-    flex: none;
-    order: 1;
-    align-self: stretch;
-}
-
-/* Cor e tipografia dos segmentos nativos de data e hora no Chromium. */
-#event-start::-webkit-datetime-edit,
-#event-end::-webkit-datetime-edit {
-    color: #869198;
-    font-family: 'Open Sans', sans-serif;
-    font-size: 16px;
-    font-weight: 400;
-    line-height: 22px;
-}
-
-.event-field-start > .required-message,
-.event-field-end > .required-message,
-.event-field-location > .required-message {
-    order: 2;
-}
-
-#event-title::placeholder,
-#event-location::placeholder {
-    color: #869198;
-    font-family: 'Open Sans', sans-serif;
-    font-style: normal;
-    font-weight: 400;
-    font-size: 16px;
-    line-height: 22px;
+#event-location,
+#contact-name,
+#contact-email,
+#contact-phone {
+    height: 48px;
+    padding: 0 16px;
 }
 
 #event-description {
-    box-sizing: border-box;
-    padding: 16px;
-    width: 560px;
     height: 136px;
-    background: #1C1F21;
-    border: 1px solid #363B40;
-    border-radius: 8px;
-    color: #C8CDD0;
-    font-family: 'Open Sans', sans-serif;
-    font-size: 16px;
-    line-height: 22px;
+    padding: 16px;
     resize: none;
 }
 
-#event-description::placeholder {
-    color: #869198;
-    font-family: 'Open Sans', sans-serif;
-    font-style: normal;
-    font-weight: 400;
-    font-size: 16px;
-    line-height: 22px;
+#event-title:focus-visible,
+#event-start:focus-visible,
+#event-end:focus-visible,
+#event-location:focus-visible,
+#contact-name:focus-visible,
+#contact-email:focus-visible,
+#contact-phone:focus-visible,
+#event-description:focus-visible {
+    outline: 2px solid var(--brand-light);
+    outline-offset: 2px;
+}
+
+#event-title::placeholder,
+#event-location::placeholder,
+#event-description::placeholder,
+#contact-name::placeholder,
+#contact-email::placeholder,
+#contact-phone::placeholder {
+    color: var(--input-placeholder);
+    font: 400 16px var(--font-body);
+}
+
+#event-start::-webkit-datetime-edit,
+#event-end::-webkit-datetime-edit {
+    color: var(--input-placeholder);
+    font: 400 16px var(--font-body);
+}
+
+.event-field {
+    width: 272px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.event-field legend {
+    height: 19px;
+    padding: 0;
+}
+
+.event-type {
+    position: relative;
+    display: flex;
+    width: 100%;
+    height: 48px;
+    align-items: center;
+    padding: 4px;
+    border: 1px solid var(--input-stroke);
+    border-radius: 8px;
+    background: var(--input-base);
+}
+
+.event-type input[type="radio"],
+.color-options input,
+.theme-options input,
+.event-style input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
     white-space: nowrap;
 }
 
-/* Estado preenchido da descrição. */
-#event-description:not(:placeholder-shown) {
-    border-color: #59B2FF;
-    color: #F9F9F9;
+.event-type label {
+    z-index: 1;
+    display: flex;
+    height: 40px;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 4px;
+    border-radius: 4px;
+    color: var(--text-body);
+    font: 400 14px/19px var(--font-body);
+    white-space: nowrap;
+    cursor: pointer;
 }
 
-/* Mensagem de erro, exibida quando o contêiner recebe a classe is-error. */
-.event-field-description.is-error {
-    position: relative;
-    isolation: isolate;
-    width: 561px;
-    height: 195px;
+.event-type label img {
+    width: 16px;
+    height: 16px;
 }
 
-.event-field-description.is-error #event-description {
-    width: 561px;
-    border-color: #FF5959;
+.event-type input:checked + label {
+    border-radius: 5px;
+    background: var(--shape-button);
+    color: var(--text-heading);
+    font-weight: 600;
 }
 
+.event-type input:focus-visible + label,
+.color-options input:focus-visible + label,
+.theme-options input:focus-visible + label {
+    outline: 2px solid var(--brand-light);
+    outline-offset: 3px;
+}
+
+/* Erros: o frame mostra o campo Nome de contato neste estado */
+.required-message,
 .description-error {
     display: none;
-}
-
-.event-field-description.is-error .description-error {
-    position: absolute;
-    left: 0.5px;
-    bottom: 4px;
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    gap: 8px;
-    width: 560px;
-    height: 16px;
-    color: #FF5959;
-    font-family: 'Open Sans', sans-serif;
+    color: var(--danger);
+    font-family: var(--font-body);
     font-size: 12px;
     font-weight: 400;
     line-height: 16px;
 }
 
+.required-message-icon,
 .description-error-icon {
     display: inline-flex;
+    width: 16px;
+    height: 16px;
     flex: none;
     align-items: center;
     justify-content: center;
-    width: 16px;
-    height: 16px;
-    border: 1px solid #FF5959;
+    border: 1px solid currentColor;
     border-radius: 50%;
     font-size: 11px;
     line-height: 1;
 }
 
-/* Contêiner vertical do rótulo e do controle de tipo. */
-.event-fields {
-    box-sizing: border-box;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    align-self: start;
-    padding: 0;
-    column-gap: 12px;
-    row-gap: 12px;
-    width: 272px;
-    height: 79px;
-    min-width: 0;
-    border: 0;
-    order: 3;
-    grid-column-start: 1;
-    grid-row-start: 3;
+.contact-field-full {
+    grid-column: 1 / -1;
+    height: 103px;
 }
 
-/* Aparência do rótulo Tipo. */
-.event-fields legend {
-    box-sizing: border-box;
-    display: block;
-    width: 34px;
-    height: 19px;
-    color: #C8CDD0;
-    font-family: 'Open Sans', sans-serif;
-    font-style: normal;
-    font-weight: 400;
-    font-size: 14px;
-    line-height: 19px;
-    flex: none;
-    order: 0;
+.contact-field-full.is-error > #contact-name {
+    border-color: var(--danger);
+}
+
+.contact-field-full.is-error > .required-message {
+    position: absolute;
+    top: 87px;
+    left: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.event-field.is-error,
+.event-field-title.is-error,
+.event-field-start.is-error,
+.event-field-end.is-error,
+.event-field-location.is-error {
+    height: 103px;
+}
+
+.event-field.is-error .required-message,
+.event-field-title.is-error .required-message,
+.event-field-start.is-error .required-message,
+.event-field-end.is-error .required-message,
+.event-field-location.is-error .required-message {
+    position: absolute;
+    top: 87px;
+    left: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.event-field-description.is-error .description-error {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.event-field-description.is-error #event-description {
+    border-color: var(--danger);
+}
+
+/* Personalização: cores, temas, estilo e foto de capa */
+.personalization-form {
+    display: grid;
+    grid-template-columns: 176px minmax(0, 1fr);
+    gap: 28px 16px;
+    width: 100%;
+}
+
+.form-section {
+    min-width: 0;
     margin: 0;
     padding: 0;
+    border: 0;
 }
 
-/* Caixa que contém as duas opções do controle segmentado. */
-.event-type {
+.form-section > legend {
+    margin-bottom: 16px;
+    padding: 0;
+}
+
+.color-picker,
+.theme-picker {
+    grid-column: 1 / -1;
+}
+
+.color-options {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.color-options label {
     position: relative;
-    box-sizing: border-box;
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    align-self: stretch;
-    padding: 4px;
-    gap: 4px;
-    isolation: isolate;
-    width: 272px;
-    height: 48px;
-    background: #1C1F21;
-    border: 1px solid #363B40;
-    border-radius: 8px;
-    flex: none;
-    order: 1;
-}
-
-/* Mantém os radios acessíveis sem exibi-los sobre os rótulos. */
-.event-type input[type="radio"] {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    opacity: 0;
-}
-
-/* Aparência e alinhamento de cada opção. */
-.event-type label {
-    display: flex;
-    flex: 1;
-    flex-direction: row;
-    justify-content: center;
-    align-items: center;
-    min-width: 0;
-    width: 130px;
+    display: grid;
+    width: 40px;
     height: 40px;
-    padding: 4px;
-    gap: 8px;
-    border-radius: 4px;
-    color: #C8CDD0;
-    font-family: 'Open Sans', sans-serif;
-    font-size: 14px;
-    font-weight: 400;
-    line-height: 19px;
-    white-space: nowrap;
-    order: 1;
-    z-index: 1;
-}
-
-.event-type label:nth-of-type(2) {
-    order: 2;
-    z-index: 2;
-}
-
-/* Ícones dentro das opções. */
-.event-type label img {
-    width: 16px;
-    height: 16px;
     flex: none;
-    filter: invert(60%) sepia(10%) saturate(250%) hue-rotate(158deg) brightness(92%) contrast(88%);
+    place-items: center;
+    overflow: hidden;
+    border-radius: 50%;
+    background: var(--shape-button);
+    color: transparent;
+    font-size: 0;
+    cursor: pointer;
 }
 
-/* Destaca a opção selecionada. */
-.event-type input[type="radio"]:checked + label {
-    background: #2D3136;
-    border-radius: 5px;
-    color: #F9F9F9;
-    font-weight: 600;
+.color-options label::before {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--brand-light);
+    content: "";
 }
 
-.event-type input[type="radio"]:checked + label img {
-    filter: invert(66%) sepia(55%) saturate(800%) hue-rotate(178deg) brightness(103%) contrast(101%);
+.color-options input[value="navy"] + label::before { background: var(--navy); }
+.color-options input[value="purple"] + label::before { background: var(--purple); }
+.color-options input[value="fuschia"] + label::before { background: var(--fuschia); }
+.color-options input[value="pink"] + label::before { background: var(--pink); }
+.color-options input[value="danger"] + label::before { background: var(--danger); }
+.color-options input[value="orange"] + label::before { background: var(--orange); }
+.color-options input[value="yellow"] + label::before { background: var(--yellow); }
+.color-options input[value="lime"] + label::before { background: var(--lime); }
+.color-options input[value="green"] + label::before { background: var(--green); }
+.color-options input[value="cyan"] + label::before { background: var(--cyan); }
+
+.color-options input:checked + label {
+    border: 2px solid var(--brand-light);
 }
 
-/* Indica visualmente o foco de teclado na opção. */
-.event-type input[type="radio"]:focus-visible + label {
-    outline: 2px solid #59B2FF;
-    outline-offset: 2px;
+.theme-options {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
 }
 
+.theme-options label {
+    display: flex;
+    min-width: 0;
+    height: 103px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 4px 4px 8px;
+    overflow: hidden;
+    border: 1px solid var(--input-stroke);
+    border-radius: 8px;
+    background: var(--shape-button);
+    color: var(--text-heading);
+    font: 400 14px/19px var(--font-body);
+    text-align: center;
+    cursor: pointer;
+}
 
+.theme-options label img {
+    width: 126px;
+    max-width: 100%;
+    height: 64px;
+    border-radius: 4px;
+    object-fit: cover;
+}
 
+.theme-options input:checked + label {
+    border-width: 2px;
+    border-color: var(--brand-light);
+}
+
+.style-picker,
+.cover-photo-picker {
+    height: 79px;
+}
+
+.event-style,
+.cover-photo {
+    display: flex;
+    height: 48px;
+    align-items: center;
+    gap: 12px;
+    color: var(--text-heading);
+    font: 400 14px var(--font-body);
+}
+
+.event-style label {
+    position: relative;
+    width: 64px;
+    height: 32px;
+    flex: none;
+    border: 1px solid var(--input-stroke);
+    border-radius: 999px;
+    background: var(--input-base);
+}
+
+.event-style label::after {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--shape-button);
+    content: "";
+}
+
+.event-style input:checked + label::after {
+    left: 35px;
+    background: var(--brand-light);
+}
+
+.event-style input:focus-visible + label {
+    outline: 2px solid var(--brand-light);
+    outline-offset: 3px;
+}
+
+.event-style-light { display: none; }
+.event-style input:checked ~ .event-style-dark { display: none; }
+.event-style input:checked ~ .event-style-light { display: inline; }
+
+.cover-photo {
+    color: var(--text-body);
+}
+
+.cover-photo-button {
+    display: inline-flex;
+    height: 40px;
+    flex: none;
+    align-items: center;
+    gap: 8px;
+    padding: 0 12px;
+    border-radius: 8px;
+    background: var(--shape-button);
+    color: var(--text-heading);
+    cursor: pointer;
+}
+
+.cover-photo-button img { width: 16px; height: 16px; }
+.cover-photo input { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); }
+.cover-photo input:focus-visible + .cover-photo-name { outline: 2px solid var(--brand-light); }
+.cover-photo-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Contato */
+.contact-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    width: 100%;
+}
+
+.contact-field {
+    height: 79px;
+}
+
+/* Termos e botão de envio */
+.consent-form {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    width: 100%;
+    padding-top: 40px;
+}
+
+.consent-form > label {
+    display: flex;
+    min-height: 28px;
+    align-items: center;
+    gap: 12px;
+    color: var(--text-body);
+    font: 400 14px/20px var(--font-body);
+}
+
+.consent-form input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    flex: none;
+    accent-color: var(--brand-light);
+}
+
+.consent-form a {
+    color: var(--brand-light);
+}
+
+.consent-form > button {
+    display: flex;
+    width: 177px;
+    height: 48px;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    align-self: flex-end;
+    margin-top: 48px;
+    padding: 4px 20px;
+    border: 0;
+    border-radius: 8px;
+    background: var(--brand-dark);
+    color: var(--text-heading);
+    font: 600 16px var(--font-body);
+    cursor: pointer;
+}
+
+.consent-form > button:hover { background: var(--brand-mid); }
+.consent-form > button:focus-visible { outline: 2px solid var(--brand-light); outline-offset: 3px; }
+
+/* Breakpoints abaixo são adaptações, pois o Figma só especifica desktop */
+@media (max-width: 1100px) {
+    body {
+        display: block;
+        min-height: 100vh;
+        overflow: auto;
+    }
+
+    aside { display: none; }
+
+    main {
+        width: 100%;
+        height: auto;
+        min-height: 100vh;
+        margin: 0;
+        padding: 48px clamp(24px, 7vw, 80px);
+        overflow: visible;
+        border-radius: 0;
+    }
+}
+
+@media (max-width: 700px) {
+    main { padding: 32px 20px 48px; }
+
+    main > h1 {
+        margin-bottom: 32px;
+        font-size: 28px;
+    }
+
+    .event-form,
+    .contact-form {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .event-field-title,
+    .event-field-description,
+    .contact-field-full {
+        grid-column: auto;
+    }
+
+    .event-field,
+    .event-field-start,
+    .event-field-end,
+    .event-field-location {
+        width: 100%;
+    }
+
+    .event-section,
+    .personalization-section,
+    .contact-section {
+        height: auto;
+    }
+
+    .personalization-form {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+
+    .theme-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+    .color-options {
+        flex-wrap: wrap;
+        justify-content: flex-start;
+    }
+
+    .contact-field-full { height: 103px; }
+
+    .footer-section { margin-top: 48px; }
+
+    .consent-form > label {
+        align-items: flex-start;
+        padding: 4px 0;
+    }
+
+    .consent-form > button { align-self: stretch; width: 100%; }
+}

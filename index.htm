@@ -15,15 +15,17 @@
 <body>
 
     <!-- Área lateral fixa da página -->
-    <aside >   
+    <aside aria-label="Festivite">
         <div class="aside-background">
-            <img src="assets/Background.png" alt="Bolo">
+            <img src="assets/Background.png" alt="" aria-hidden="true">
         </div>
 
         <div class="aside-content">
-            <img src="assets/Logo.svg" alt="Logo">
-            <h1>Festivite </h1>
-            <p>Crie um convite digital para o seu evento</p>
+            <img src="assets/Logo.svg" alt="" aria-hidden="true">
+            <div class="aside-copy">
+                <p class="brand-name">Festivite</p>
+                <p>Crie um convite digital para o seu evento</p>
+            </div>
         </div>
     </aside>
 
@@ -32,77 +34,78 @@
         <h1>Crie seu convite</h1>
         
         <section class="event-section">
-            <h2><img src="assets/icons/agenda.svg" alt="Agenda">Sobre o evento</h2>
+            <h2><img src="assets/icons/agenda.svg" alt="" aria-hidden="true">Sobre o evento</h2>
 
             <!-- Dados gerais do evento -->
             <form action="#" method="post" id="event-form" class="event-form">
-            <div class="event-field event-field-full event-field-title">
-                <label for="event-title">Título</label>
-                <input type="text" id="event-title" name="title" placeholder="Nome do evento" required>
-                <span class="required-message">Campo obrigatório</span>
-            </div>
 
-            <div class="event-field event-field-start">
-                <label for="event-start">Início</label>
-                <input type="datetime-local" id="event-start" name="start" required>
-                <span class="required-message">Campo obrigatório</span>
-            </div>
-
-            <div class="event-field event-field-end">
-                <label for="event-end">Fim</label>
-                <input type="datetime-local" id="event-end" name="end" required>
-                <span class="required-message">Campo obrigatório</span>
-            </div>
-
-            <fieldset class="event-fields">
-                <legend>Tipo</legend>
-
-                <div class="event-type">
-                    <input type="radio" id="event-in-person" name="type" value="presencial" checked>
-                    <label for="event-in-person">
-                        <img src="assets/icons/predio.svg" alt="Prédio">
-                        Presencial
-                    </label>
-
-                    <input type="radio" id="event-online" name="type" value="online">
-                    <label for="event-online">
-                        <img src="assets/icons/camera.svg" alt="Câmera">
-                        Online
-                    </label>
+                <div class="event-field-title">
+                    <label for="event-title">Título</label>
+                    <input type="text" id="event-title" name="title" placeholder="Nome do evento" required>
+                    <span class="required-message">Campo obrigatório</span>
                 </div>
-            </fieldset>
 
-            <div class="event-field event-field-location">
-                <label for="event-location">Local</label>
-                <input type="text" id="event-location" name="location" placeholder="Link ou endereço" required>
-                <span class="required-message">Campo obrigatório</span>
-            </div>
+                <div class="event-field-start">
+                    <label for="event-start">Início</label>
+                    <input type="datetime-local" id="event-start" name="start" required>
+                    <span class="required-message">Campo obrigatório</span>
+                </div>
 
-            <div class="event-field event-field-full event-field-description">
-                <label for="event-description">Descrição</label>
-                <textarea id="event-description" name="description" placeholder="Descreva sobre os detalhes do evento"></textarea>
-                <span class="description-error" aria-live="polite">
-                    <span class="description-error-icon" aria-hidden="true">!</span>
-                    Campo obrigatório
-                </span>
-            </div>
+                <div class="event-field-end">
+                    <label for="event-end">Fim</label>
+                    <input type="datetime-local" id="event-end" name="end" required>
+                    <span class="required-message">Campo obrigatório</span>
+                </div>
+
+                <fieldset class="event-field">
+                    <legend>Tipo</legend>
+
+                    <div class="event-type">
+                        <input type="radio" id="event-in-person" name="type" value="presencial" checked>
+                        <label for="event-in-person">
+                            <img src="assets/icons/predio.svg" alt="" aria-hidden="true">
+                            Presencial
+                        </label>
+
+                        <input type="radio" id="event-online" name="type" value="online">
+                        <label for="event-online">
+                            <img src="assets/icons/camera.svg" alt="" aria-hidden="true">
+                            Online
+                        </label>
+                    </div>
+                </fieldset>
+
+                <div class="event-field-location">
+                    <label for="event-location">Local</label>
+                    <input type="text" id="event-location" name="location" placeholder="Link ou endereço" required>
+                    <span class="required-message">Campo obrigatório</span>
+                </div>
+
+                <div class="event-field-description">
+                    <label for="event-description">Descrição</label>
+                    <textarea id="event-description" name="description" placeholder="Escreva sobre os detalhes do evento"></textarea>
+                    <span class="description-error" aria-live="polite">
+                        <span class="description-error-icon" aria-hidden="true">!</span>
+                        Campo obrigatório
+                    </span>
+                </div>
             </form>
         </section>
           
         <!-- Opções visuais e tema do convite -->
-        <h2><img src="assets/icons/pincel.svg" alt="Pincel">Personalização</h2>
+        <section class="personalization-section">
+            <h2><img src="assets/icons/pincel.svg" alt="" aria-hidden="true">Personalização</h2>
 
-        <form action="#" method="post" id="personalization-form" class="personalization-form">
-
-            <fieldset class="form-section color-picker">
+            <form action="#" method="post" id="personalization-form" class="personalization-form">
+                <fieldset class="form-section color-picker">
                 <legend>Cor principal</legend>
 
                 <div class="color-options">
                     <input type="radio" id="color-brand-light" name="main-color" value="brand-light">
                     <label for="color-brand-light">azul claro</label>
 
-                    <input type="radio" id="color-brand-mid" name="main-color" value="brand-mid">
-                    <label for="color-brand-mid">azul</label>
+                    <input type="radio" id="color-navy" name="main-color" value="navy">
+                    <label for="color-navy">azul-marinho</label>
 
                     <input type="radio" id="color-purple" name="main-color" value="purple">
                     <label for="color-purple">roxo</label>
@@ -110,7 +113,7 @@
                     <input type="radio" id="color-fuschia" name="main-color" value="fuschia">
                     <label for="color-fuschia">rosa</label>
 
-                    <input type="radio" id="color-pink" name="main-color" value="pink">
+                    <input type="radio" id="color-pink" name="main-color" value="pink" checked>
                     <label for="color-pink">rosa claro</label>
 
                     <input type="radio" id="color-danger" name="main-color" value="danger">
@@ -131,85 +134,85 @@
                     <input type="radio" id="color-cyan" name="main-color" value="cyan">
                     <label for="color-cyan">ciano</label>
                 </div>
-            </fieldset>
+                </fieldset>
 
             <fieldset class="form-section theme-picker">
                 <legend>Tema do evento</legend>
 
                 <div class="theme-options">
-                    <input type="radio" id="theme-birthday" name="event-theme" value="birthday">
+                    <input type="radio" id="theme-birthday" name="event-theme" value="birthday" checked>
                     <label for="theme-birthday">
-                        <img src="assets/img temas/aniversario.webp" alt="Aniversário">
+                        <img src="assets/img temas/aniversario.webp" alt="" aria-hidden="true">
                         Aniversário
                     </label>
 
                     <input type="radio" id="theme-kids" name="event-theme" value="kids">
                     <label for="theme-kids">
-                        <img src="assets/img temas/infantil.jpg" alt="Infantil">
+                        <img src="assets/img temas/infantil.jpg" alt="" aria-hidden="true">
                         Infantil
                     </label>
 
                     <input type="radio" id="theme-graduation" name="event-theme" value="graduation">
                     <label for="theme-graduation">
-                        <img src="assets/img temas/formatura.jpg" alt="Formatura">
+                        <img src="assets/img temas/formatura.jpg" alt="" aria-hidden="true">
                         Formatura
                     </label>
 
                     <input type="radio" id="theme-wedding" name="event-theme" value="wedding">
                     <label for="theme-wedding">
-                        <img src="assets/img temas/casamento.jpg" alt="Casamento">
+                        <img src="assets/img temas/casamento.jpg" alt="" aria-hidden="true">
                         Casamento
                     </label>
 
                     <input type="radio" id="theme-baby-shower" name="event-theme" value="baby-shower">
                     <label for="theme-baby-shower">
-                        <img src="assets/img temas/cha de bebe.webp" alt="Chá de bebê">
+                        <img src="assets/img temas/cha de bebe.webp" alt="" aria-hidden="true">
                         Chá de bebê
                     </label>
 
                     <input type="radio" id="theme-panela-shower" name="event-theme" value="panela-shower">
                     <label for="theme-panela-shower">
-                        <img src="assets/img temas/cha de panela.jpg" alt="Chá de panela">
+                        <img src="assets/img temas/cha de panela.jpg" alt="" aria-hidden="true">
                         Chá de panela
                     </label>
 
                     <input type="radio" id="theme-carnival" name="event-theme" value="carnival">
                     <label for="theme-carnival">
-                        <img src="assets/img temas/carnaval.webp" alt="Carnaval">
+                        <img src="assets/img temas/carnaval.webp" alt="" aria-hidden="true">
                         Carnaval
                     </label>
 
                     <input type="radio" id="theme-easter" name="event-theme" value="easter">
                     <label for="theme-easter">
-                        <img src="assets/img temas/pascoa.jpg" alt="Páscoa">
+                        <img src="assets/img temas/pascoa.jpg" alt="" aria-hidden="true">
                         Páscoa
                     </label>
 
                     <input type="radio" id="theme-sao-joao" name="event-theme" value="sao-joao">
                     <label for="theme-sao-joao">
-                        <img src="assets/img temas/sao joao.jpg" alt="São João">
+                        <img src="assets/img temas/sao joao.jpg" alt="" aria-hidden="true">
                         São João
                     </label>
 
                     <input type="radio" id="theme-halloween" name="event-theme" value="halloween">
                     <label for="theme-halloween">
-                        <img src="assets/img temas/Halloween.webp" alt="Helloween">
+                        <img src="assets/img temas/Halloween.webp" alt="" aria-hidden="true">
                         Halloween
                     </label>
 
                     <input type="radio" id="theme-christmas" name="event-theme" value="christmas">
                     <label for="theme-christmas">
-                        <img src="assets/img temas/natal.png" alt="Natal">
+                        <img src="assets/img temas/natal.png" alt="" aria-hidden="true">
                         Natal
                     </label>
 
                     <input type="radio" id="theme-other" name="event-theme" value="other">
                     <label for="theme-other">
-                        <img src="assets/img temas/outros.webp" alt="Outros">
+                        <img src="assets/img temas/outros.webp" alt="" aria-hidden="true">
                         Outro
                     </label>
                 </div>
-            </fieldset>
+                </fieldset>
 
             <fieldset class="form-section style-picker">
                 <legend>Estilo</legend>
@@ -220,45 +223,60 @@
                     <span class="event-style-dark">Escuro</span>
                     <span class="event-style-light">Claro</span>
                 </div>
-            </fieldset>
+                </fieldset>
 
             <fieldset class="form-section cover-photo-picker">
                 <legend>Foto de capa</legend>
 
                 <div class="cover-photo">
                     <label for="cover-photo-file" class="cover-photo-button">
-                        <img src="assets/icons/upload.svg" alt="Upload">
+                        <img src="assets/icons/upload.svg" alt="" aria-hidden="true">
                         Selecionar
                     </label>
                     <input type="file" id="cover-photo-file" name="cover-photo">
                     <span class="cover-photo-name">Nenhum arquivo selecionado</span>
                 </div>
-            </fieldset>
-        </form>
+                </fieldset>
+            </form>
+        </section>
 
         <!-- Dados de contato associados ao formulário principal -->
-        <h2><img src="assets/icons/dados.svg" alt="Dados">Dados para contato</h2>
+        <section class="contact-section">
+            <h2><img src="assets/icons/dados.svg" alt="" aria-hidden="true">Dados para contato</h2>
 
-        <form action="#" method="post" id="contact-form" class="contact-form">
-            <label for="contact-name">Nome</label>
-            <input type="text" id="contact-name" name="name" placeholder="Nome completo" form="event-form" required>
-            <span class="required-message">Campo obrigatório</span>
+            <div class="contact-form">
+                <div class="contact-field contact-field-full is-error">
+                    <label for="contact-name">Nome</label>
+                    <input type="text" id="contact-name" name="name" placeholder="Nome completo" form="event-form" aria-invalid="true" aria-describedby="contact-name-error" required>
+                    <span class="required-message" id="contact-name-error" aria-live="polite">
+                        <span class="required-message-icon" aria-hidden="true">!</span>
+                        Campo obrigatório
+                    </span>
+                </div>
 
-            <div>
-                <label for="contact-email">E-mail</label>
-                <input type="email" id="contact-email" name="email" placeholder="exemplo@email.com" form="event-form" required>
-                <span class="required-message">Campo obrigatório</span>
+                <div class="contact-field">
+                    <label for="contact-email">E-mail</label>
+                    <input type="email" id="contact-email" name="email" placeholder="exemplo@email.com" form="event-form" required>
+                    <span class="required-message">
+                        <span class="required-message-icon" aria-hidden="true">!</span>
+                        Campo obrigatório
+                    </span>
+                </div>
+
+                <div class="contact-field">
+                    <label for="contact-phone">Telefone</label>
+                    <input type="tel" id="contact-phone" name="phone" placeholder="(99) 9 9999-9999" form="event-form" required>
+                    <span class="required-message">
+                        <span class="required-message-icon" aria-hidden="true">!</span>
+                        Campo obrigatório
+                    </span>
+                </div>
             </div>
-
-            <div>
-                <label for="contact-phone">Telefone</label>
-                <input type="tel" id="contact-phone" name="phone" placeholder="(99) 9 9999-9999" form="event-form" required>
-                <span class="required-message">Campo obrigatório</span>
-            </div>
-        </form>
+        </section>
 
         <!-- Consentimentos e ação final de envio -->
-        <form action="#" method="post" id="consent-form" class="consent-form">
+        <section class="footer-section">
+            <div class="consent-form">
             <label>
                 <input type="checkbox" name="terms" form="event-form" required>
                 Li e concordo com os <a href="#">Termos e Condições</a> e com a <a href="#">Política de Privacidade</a>
@@ -275,10 +293,11 @@
             </label>
 
             <button type="submit" form="event-form">
-                <img src="assets/icons/convite.svg" alt="Convite">
+                <img src="assets/icons/convite.svg" alt="" aria-hidden="true">
                 Gerar convite
             </button>
-        </form>
+            </div>
+        </section>
         
     </main>
     
