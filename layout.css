@@ -1,25 +1,3 @@
-/* Estrutura principal da página */
-body {
-    min-height: 100vh;
-    display: grid;
-    grid-template-columns: 1fr 2fr;
-    overflow: hidden;
-}
-
-/* Colunas da página */
-aside {
-    position: relative;
-    height: 100vh;
-    overflow: hidden;
-    padding: 20px 18px;
-    background-color: var(--shape-background);
-}
-
-main {
-    min-width: 0;
-    height: 100vh;
-    overflow-y: auto;
-}
 
 /* Imagem do aside */
 .aside-background {
@@ -62,8 +40,8 @@ main {
 .aside-content p {
     font-family: var(--font-body);
     font-size: 16px;
-    font-weight: regular;
-    line-height: auto;
+    font-weight: 300;
+    line-height: normal;
     color: var(--text-heading);
 }
 
