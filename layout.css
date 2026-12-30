@@ -31,8 +31,8 @@
 .aside-content h1 {
     font-family: var(--font-logo);
     font-size: 40px;
-    font-weight: regular;
-    line-height: auto;
+    font-weight: 400;
+    line-height: normal;
     margin-bottom: 4px;
     color: var(--pink);
 }
@@ -45,6 +45,415 @@
     color: var(--text-heading);
 }
 
+/* Organiza o conteúdo principal em uma coluna com espaçamento definido. */
+main {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    height: 100vh;
+    padding: 80px 36px;
+    background-color: var(--shape-background);
+    overflow-y: auto;
+}
+
+/* Painel interno da área principal, afastado 20px das bordas. */
+main::before {
+    content: "";
+    position: absolute;
+    inset: 20px;
+    z-index: 0;
+    border-radius: 12px;
+    background-color: var(--shape-body);
+}
+
+/* Mantém os elementos da main à frente do painel de fundo. */
+main > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* Espaço entre o título principal e a primeira seção. */
+main > h1 {
+    margin-bottom: 40px;
+    text-align: center;
+}
+
+/* Alinha o ícone e o título de cada seção. */
+main > h2 {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    column-gap: 12px;
+    margin-bottom: 24px;
+    text-align: center;
+}
+
+/* Alinha o primeiro título de seção com a largura do formulário de evento. */
+.event-section > h2 {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    padding: 0;
+    gap: 12px;
+    width: 158px;
+    height: 24px;
+    margin: 0;
+    color: #F9F9F9;
+    font-family: 'Baloo 2', sans-serif;
+    font-style: normal;
+    font-weight: 700;
+    font-size: 18px;
+    line-height: 20px;
+    flex: none;
+}
+
+.event-section > h2 img {
+    width: 24px;
+    height: 24px;
+    flex: none;
+}
+
+/* Agrupa o cabeçalho e o formulário da seção sobre o evento. */
+.event-section {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 0;
+    gap: 24px;
+    width: min(560px, 100%);
+    height: 500px;
+    align-self: center;
+}
+
+/* Mantém distância entre o fim de um formulário e o título da próxima seção. */
+main > .event-section + h2 {
+    margin-top: 48px;
+}
+
+/* Organiza os campos do evento em duas colunas explícitas. */
+.event-form {
+    display: grid;
+    grid-template-columns: repeat(2, 272px);
+    justify-content: start;
+    align-items: flex-start;
+    align-content: flex-start;
+    padding: 0;
+    row-gap: 16px;
+    column-gap: 16px;
+    width: 560px;
+    height: 452px;
+}
+
+/* Empilha o rótulo, controle e mensagem de cada campo. */
+.event-field {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 0;
+    gap: 12px;
+    min-width: 0;
+}
+
+/* Campos que ocupam toda a largura da seção. */
+.event-field-full {
+    grid-column: 1 / -1;
+    width: 560px;
+}
+
+.event-field-start,
+.event-field-end,
+.event-field-location {
+    width: 272px;
+    height: 79px;
+}
+
+.event-field-start { order: 1; }
+.event-field-end { order: 2; }
+.event-field-location {
+    order: 4;
+    grid-column: 2;
+    grid-row: 3;
+    align-self: start;
+}
+
+.event-field-description {
+    height: 167px;
+    order: 5;
+}
+
+/* Aparência compartilhada pelos rótulos dos campos de texto. */
+.event-field > label {
+    height: 19px;
+    color: #C8CDD0;
+    font-family: 'Open Sans', sans-serif;
+    font-style: normal;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 19px;
+}
+
+.event-field-title > label { width: 37px; }
+.event-field-start > label { width: 35px; }
+.event-field-end > label { width: 24px; }
+.event-field-location > label { width: 34px; }
+.event-field-description > label { width: 64px; }
+
+/* Aparência compartilhada pelas caixas de texto do evento. */
+#event-title,
+#event-start,
+#event-end,
+#event-location {
+    box-sizing: border-box;
+    height: 48px;
+    padding: 0 16px;
+    background: #1C1F21;
+    border: 1px solid #363B40;
+    border-radius: 8px;
+    color: #C8CDD0;
+    font-family: 'Open Sans', sans-serif;
+    font-style: normal;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 22px;
+}
+
+#event-title {
+    width: 560px;
+    flex: none;
+}
+
+#event-start,
+#event-end,
+#event-location {
+    width: 272px;
+    flex: none;
+    order: 1;
+    align-self: stretch;
+}
+
+/* Cor e tipografia dos segmentos nativos de data e hora no Chromium. */
+#event-start::-webkit-datetime-edit,
+#event-end::-webkit-datetime-edit {
+    color: #869198;
+    font-family: 'Open Sans', sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 22px;
+}
+
+.event-field-start > .required-message,
+.event-field-end > .required-message,
+.event-field-location > .required-message {
+    order: 2;
+}
+
+#event-title::placeholder,
+#event-location::placeholder {
+    color: #869198;
+    font-family: 'Open Sans', sans-serif;
+    font-style: normal;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 22px;
+}
+
+#event-description {
+    box-sizing: border-box;
+    padding: 16px;
+    width: 560px;
+    height: 136px;
+    background: #1C1F21;
+    border: 1px solid #363B40;
+    border-radius: 8px;
+    color: #C8CDD0;
+    font-family: 'Open Sans', sans-serif;
+    font-size: 16px;
+    line-height: 22px;
+    resize: none;
+}
+
+#event-description::placeholder {
+    color: #869198;
+    font-family: 'Open Sans', sans-serif;
+    font-style: normal;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 22px;
+    white-space: nowrap;
+}
+
+/* Estado preenchido da descrição. */
+#event-description:not(:placeholder-shown) {
+    border-color: #59B2FF;
+    color: #F9F9F9;
+}
+
+/* Mensagem de erro, exibida quando o contêiner recebe a classe is-error. */
+.event-field-description.is-error {
+    position: relative;
+    isolation: isolate;
+    width: 561px;
+    height: 195px;
+}
+
+.event-field-description.is-error #event-description {
+    width: 561px;
+    border-color: #FF5959;
+}
+
+.description-error {
+    display: none;
+}
+
+.event-field-description.is-error .description-error {
+    position: absolute;
+    left: 0.5px;
+    bottom: 4px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    width: 560px;
+    height: 16px;
+    color: #FF5959;
+    font-family: 'Open Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 16px;
+}
+
+.description-error-icon {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    border: 1px solid #FF5959;
+    border-radius: 50%;
+    font-size: 11px;
+    line-height: 1;
+}
+
+/* Contêiner vertical do rótulo e do controle de tipo. */
+.event-fields {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    align-self: start;
+    padding: 0;
+    column-gap: 12px;
+    row-gap: 12px;
+    width: 272px;
+    height: 79px;
+    min-width: 0;
+    border: 0;
+    order: 3;
+    grid-column-start: 1;
+    grid-row-start: 3;
+}
+
+/* Aparência do rótulo Tipo. */
+.event-fields legend {
+    box-sizing: border-box;
+    display: block;
+    width: 34px;
+    height: 19px;
+    color: #C8CDD0;
+    font-family: 'Open Sans', sans-serif;
+    font-style: normal;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 19px;
+    flex: none;
+    order: 0;
+    margin: 0;
+    padding: 0;
+}
+
+/* Caixa que contém as duas opções do controle segmentado. */
+.event-type {
+    position: relative;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    align-self: stretch;
+    padding: 4px;
+    gap: 4px;
+    isolation: isolate;
+    width: 272px;
+    height: 48px;
+    background: #1C1F21;
+    border: 1px solid #363B40;
+    border-radius: 8px;
+    flex: none;
+    order: 1;
+}
+
+/* Mantém os radios acessíveis sem exibi-los sobre os rótulos. */
+.event-type input[type="radio"] {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+
+/* Aparência e alinhamento de cada opção. */
+.event-type label {
+    display: flex;
+    flex: 1;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    min-width: 0;
+    width: 130px;
+    height: 40px;
+    padding: 4px;
+    gap: 8px;
+    border-radius: 4px;
+    color: #C8CDD0;
+    font-family: 'Open Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 19px;
+    white-space: nowrap;
+    order: 1;
+    z-index: 1;
+}
+
+.event-type label:nth-of-type(2) {
+    order: 2;
+    z-index: 2;
+}
+
+/* Ícones dentro das opções. */
+.event-type label img {
+    width: 16px;
+    height: 16px;
+    flex: none;
+    filter: invert(60%) sepia(10%) saturate(250%) hue-rotate(158deg) brightness(92%) contrast(88%);
+}
+
+/* Destaca a opção selecionada. */
+.event-type input[type="radio"]:checked + label {
+    background: #2D3136;
+    border-radius: 5px;
+    color: #F9F9F9;
+    font-weight: 600;
+}
+
+.event-type input[type="radio"]:checked + label img {
+    filter: invert(66%) sepia(55%) saturate(800%) hue-rotate(178deg) brightness(103%) contrast(101%);
+}
+
+/* Indica visualmente o foco de teclado na opção. */
+.event-type input[type="radio"]:focus-visible + label {
+    outline: 2px solid #59B2FF;
+    outline-offset: 2px;
+}
 
 
 

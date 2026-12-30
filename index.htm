@@ -31,23 +31,30 @@
     <main>
         <h1>Crie seu convite</h1>
         
-        <h2><img src="assets/icons/agenda.svg" alt="Agenda">Sobre o evento</h2>
-       
-        <!-- Dados gerais do evento -->
-        <form action="#" method="post" id="event-form" class="event-form">
-            <label for="event-title">Título</label>
-            <input type="text" id="event-title" name="title" placeholder="Nome do evento" required>
-            <span class="required-message">Campo obrigatório</span>
+        <section class="event-section">
+            <h2><img src="assets/icons/agenda.svg" alt="Agenda">Sobre o evento</h2>
 
-            <label for="event-start">Início</label>
-            <input type="datetime-local" id="event-start" name="start" required>
-            <span class="required-message">Campo obrigatório</span>
+            <!-- Dados gerais do evento -->
+            <form action="#" method="post" id="event-form" class="event-form">
+            <div class="event-field event-field-full event-field-title">
+                <label for="event-title">Título</label>
+                <input type="text" id="event-title" name="title" placeholder="Nome do evento" required>
+                <span class="required-message">Campo obrigatório</span>
+            </div>
 
-            <label for="event-end">Fim</label>
-            <input type="datetime-local" id="event-end" name="end" required>
-            <span class="required-message">Campo obrigatório</span>
+            <div class="event-field event-field-start">
+                <label for="event-start">Início</label>
+                <input type="datetime-local" id="event-start" name="start" required>
+                <span class="required-message">Campo obrigatório</span>
+            </div>
 
-            <fieldset>
+            <div class="event-field event-field-end">
+                <label for="event-end">Fim</label>
+                <input type="datetime-local" id="event-end" name="end" required>
+                <span class="required-message">Campo obrigatório</span>
+            </div>
+
+            <fieldset class="event-fields">
                 <legend>Tipo</legend>
 
                 <div class="event-type">
@@ -65,13 +72,22 @@
                 </div>
             </fieldset>
 
-            <label for="event-location">Local</label>
-            <input type="text" id="event-location" name="location" placeholder="Link ou endereço" required>
-            <span class="required-message">Campo obrigatório</span>
+            <div class="event-field event-field-location">
+                <label for="event-location">Local</label>
+                <input type="text" id="event-location" name="location" placeholder="Link ou endereço" required>
+                <span class="required-message">Campo obrigatório</span>
+            </div>
 
-            <label for="event-description">Descrição</label>
-            <textarea id="event-description" name="description" placeholder="Descreva sobre os detalhes do evento"></textarea>
-        </form>
+            <div class="event-field event-field-full event-field-description">
+                <label for="event-description">Descrição</label>
+                <textarea id="event-description" name="description" placeholder="Descreva sobre os detalhes do evento"></textarea>
+                <span class="description-error" aria-live="polite">
+                    <span class="description-error-icon" aria-hidden="true">!</span>
+                    Campo obrigatório
+                </span>
+            </div>
+            </form>
+        </section>
           
         <!-- Opções visuais e tema do convite -->
         <h2><img src="assets/icons/pincel.svg" alt="Pincel">Personalização</h2>
