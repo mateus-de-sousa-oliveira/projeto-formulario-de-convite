@@ -34,31 +34,43 @@
         <h1>Crie seu convite</h1>
         
         <section class="event-section">
-            <h2><img src="assets/icons/agenda.svg" alt="" aria-hidden="true">Sobre o evento</h2>
+            <h2><svg class="event-section__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+                <rect x="3.5" y="5.5" width="17" height="15" rx="2.5" stroke="currentColor" stroke-width="1.5" />
+                <path d="M8 3.75v3.5M16 3.75v3.5M4 9.5h16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>Sobre o evento</h2>
 
             <!-- Dados gerais do evento -->
-            <form action="#" method="post" id="event-form" class="event-form">
+            <form action="#" method="post" id="event-form" class="event-form" novalidate>
 
                 <div class="event-field-title">
                     <label for="event-title">Título</label>
-                    <input type="text" id="event-title" name="title" placeholder="Nome do evento" required>
-                    <span class="required-message">Campo obrigatório</span>
+                    <input type="text" id="event-title" name="title" placeholder="Nome do evento" required pattern=".*\S.*">
+                    <span class="required-message" id="event-title-error" aria-live="polite">
+                        <span class="required-message-icon" aria-hidden="true">!</span>
+                        Campo obrigatório
+                    </span>
                 </div>
 
                 <div class="event-field-start">
                     <label for="event-start">Início</label>
                     <input type="datetime-local" id="event-start" name="start" required>
-                    <span class="required-message">Campo obrigatório</span>
+                    <span class="required-message" id="event-start-error" aria-live="polite">
+                        <span class="required-message-icon" aria-hidden="true">!</span>
+                        Campo obrigatório
+                    </span>
                 </div>
 
                 <div class="event-field-end">
                     <label for="event-end">Fim</label>
                     <input type="datetime-local" id="event-end" name="end" required>
-                    <span class="required-message">Campo obrigatório</span>
+                    <span class="required-message" id="event-end-error" aria-live="polite">
+                        <span class="required-message-icon" aria-hidden="true">!</span>
+                        Campo obrigatório
+                    </span>
                 </div>
 
-                <fieldset class="event-field">
-                    <legend>Tipo</legend>
+                <div class="event-field event-field-type" role="radiogroup" aria-labelledby="event-type-label">
+                    <span class="event-type-label" id="event-type-label">Tipo</span>
 
                     <div class="event-type">
                         <input type="radio" id="event-in-person" name="type" value="presencial" checked>
@@ -73,21 +85,20 @@
                             Online
                         </label>
                     </div>
-                </fieldset>
+                </div>
 
                 <div class="event-field-location">
                     <label for="event-location">Local</label>
-                    <input type="text" id="event-location" name="location" placeholder="Link ou endereço" required>
-                    <span class="required-message">Campo obrigatório</span>
+                    <input type="text" id="event-location" name="location" placeholder="Link ou endereço" required pattern=".*\S.*">
+                    <span class="required-message" id="event-location-error" aria-live="polite">
+                        <span class="required-message-icon" aria-hidden="true">!</span>
+                        Campo obrigatório
+                    </span>
                 </div>
 
                 <div class="event-field-description">
                     <label for="event-description">Descrição</label>
                     <textarea id="event-description" name="description" placeholder="Escreva sobre os detalhes do evento"></textarea>
-                    <span class="description-error" aria-live="polite">
-                        <span class="description-error-icon" aria-hidden="true">!</span>
-                        Campo obrigatório
-                    </span>
                 </div>
             </form>
         </section>
@@ -136,7 +147,7 @@
                 </div>
                 </fieldset>
 
-            <fieldset class="form-section theme-picker">
+                <fieldset class="form-section theme-picker">
                 <legend>Tema do evento</legend>
 
                 <div class="theme-options">
@@ -214,16 +225,28 @@
                 </div>
                 </fieldset>
 
-            <fieldset class="form-section style-picker">
-                <legend>Estilo</legend>
+                <div class="ui-style-switch">
+                <span class="ui-style-switch__legend">Estilo</span>
 
-                <div class="event-style">
-                    <input type="checkbox" id="event-style-toggle" name="style" value="light">
-                    <label for="event-style-toggle" aria-label="Alternar entre estilo escuro e claro"></label>
-                    <span class="event-style-dark">Escuro</span>
-                    <span class="event-style-light">Claro</span>
+                <div class="ui-style-switch__control">
+                    <input
+                        class="ui-style-switch__input"
+                        type="checkbox"
+                        id="ui-style-switch-toggle"
+                        form=""
+                        aria-label="Alternar entre Escuro e Claro"
+                    >
+                    <label
+                        class="ui-style-switch__track"
+                        for="ui-style-switch-toggle"
+                        aria-hidden="true"
+                    ></label>
+                    <label class="ui-style-switch__state" for="ui-style-switch-toggle">
+                        <span class="ui-style-switch__dark">Escuro</span>
+                        <span class="ui-style-switch__light">Claro</span>
+                    </label>
                 </div>
-                </fieldset>
+            </div>
 
             <fieldset class="form-section cover-photo-picker">
                 <legend>Foto de capa</legend>
@@ -233,21 +256,25 @@
                         <img src="assets/icons/upload.svg" alt="" aria-hidden="true">
                         Selecionar
                     </label>
-                    <input type="file" id="cover-photo-file" name="cover-photo">
+                    <input type="file" id="cover-photo-file" name="cover-photo" form="event-form" required aria-describedby="cover-photo-error">
                     <span class="cover-photo-name">Nenhum arquivo selecionado</span>
                 </div>
+                <span class="required-message cover-photo-error" id="cover-photo-error" aria-live="polite">
+                    <span class="required-message-icon" aria-hidden="true">!</span>
+                    Campo obrigatório
+                </span>
                 </fieldset>
             </form>
         </section>
 
         <!-- Dados de contato associados ao formulário principal -->
         <section class="contact-section">
-            <h2><img src="assets/icons/dados.svg" alt="" aria-hidden="true">Dados para contato</h2>
+            <h2><img src="assets/icons/dados.svg" alt="Agenda" aria-hidden="true">Dados para contato</h2>
 
             <div class="contact-form">
-                <div class="contact-field contact-field-full is-error">
+                <div class="contact-field contact-field-full">
                     <label for="contact-name">Nome</label>
-                    <input type="text" id="contact-name" name="name" placeholder="Nome completo" form="event-form" aria-invalid="true" aria-describedby="contact-name-error" required>
+                    <input type="text" id="contact-name" name="name" placeholder="Nome completo" form="event-form" required pattern=".*\S.*" aria-describedby="contact-name-error">
                     <span class="required-message" id="contact-name-error" aria-live="polite">
                         <span class="required-message-icon" aria-hidden="true">!</span>
                         Campo obrigatório
@@ -256,8 +283,8 @@
 
                 <div class="contact-field">
                     <label for="contact-email">E-mail</label>
-                    <input type="email" id="contact-email" name="email" placeholder="exemplo@email.com" form="event-form" required>
-                    <span class="required-message">
+                    <input type="email" id="contact-email" name="email" placeholder="exemplo@email.com" form="event-form" required aria-describedby="contact-email-error">
+                    <span class="required-message" id="contact-email-error" aria-live="polite">
                         <span class="required-message-icon" aria-hidden="true">!</span>
                         Campo obrigatório
                     </span>
@@ -265,8 +292,8 @@
 
                 <div class="contact-field">
                     <label for="contact-phone">Telefone</label>
-                    <input type="tel" id="contact-phone" name="phone" placeholder="(99) 9 9999-9999" form="event-form" required>
-                    <span class="required-message">
+                    <input type="tel" id="contact-phone" name="phone" placeholder="(99) 9 9999-9999" form="event-form" required pattern=".*\S.*" aria-describedby="contact-phone-error">
+                    <span class="required-message" id="contact-phone-error" aria-live="polite">
                         <span class="required-message-icon" aria-hidden="true">!</span>
                         Campo obrigatório
                     </span>
@@ -278,17 +305,17 @@
         <section class="footer-section">
             <div class="consent-form">
             <label>
-                <input type="checkbox" name="terms" form="event-form" required>
+                <input type="checkbox" name="terms" form="event-form">
                 Li e concordo com os <a href="#">Termos e Condições</a> e com a <a href="#">Política de Privacidade</a>
             </label>
 
             <label>
-                <input type="checkbox" name="email-updates" form="event-form" required>
+                <input type="checkbox" name="email-updates" form="event-form">
                 Aceito receber atualizações e promoções por e-mail
             </label>
 
             <label>
-                <input type="checkbox" name="sms-updates" form="event-form" required>
+                <input type="checkbox" name="sms-updates" form="event-form">
                 Aceito receber atualizações e promoções por SMS
             </label>
 
@@ -300,6 +327,6 @@
         </section>
         
     </main>
-    
+    <script src="script.js" defer></script>
 </body>
 </html>
